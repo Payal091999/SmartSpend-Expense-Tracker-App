@@ -6,8 +6,8 @@ import Layout from "./layout/Layout";               // Shared layout for dashboa
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Feedback from "./pages/Feedback";
-import AuthForm from "./components/AuthForm"; // AuthForm handles both login and registration
-
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 // Dashboard Pages
 import Dashboard from "./pages/Dashboard";
@@ -16,10 +16,7 @@ import Budgets from "./pages/Budgets";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 
-import './components/Logo.css';
-import './index.css'; // Tailwind core
-import './styles/global.css'; // base styles
-
+import './styles/Logo.css';
 
 function App() {
   return (
@@ -30,8 +27,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/feedback" element={<Feedback />} />
-        <Route path="/login" element={<AuthForm />} />
-        <Route path="/register" element={<AuthForm />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
       </Route>
 
       {/* ✅ Dashboard Pages using Layout */}
@@ -41,13 +38,6 @@ function App() {
         <Route path="budgets" element={<Budgets />} />
         <Route path="reports" element={<Reports />} />
         <Route path="settings" element={<Settings />} />
-
-        {/* ✅ Public Pages also accessible inside dashboard layout */}
-        <Route path="home" element={<Home />} />
-        <Route path="about" element={<About />} />
-        <Route path="feedback" element={<Feedback />} />
-        <Route path="login" element={<AuthForm />} />
-        <Route path="register" element={<AuthForm />} />
       </Route>
 
     </Routes>
